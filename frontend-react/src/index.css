@@ -132,3 +132,95 @@ tbody tr:last-child td {
   background-color: white;
   font-size: 14px;
 }
+.measurement-section {
+  background: white;
+  padding: 28px;
+  margin: 30px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.measurement-section h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.measurement-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.measurement-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.measurement-form input,
+.measurement-form select {
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+}
+
+.measurement-form button,
+.success-panel button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.measurement-form button {
+  align-self: end;
+}
+
+.measurement-form button:hover,
+.success-panel button:hover {
+  background: #1d4ed8;
+}
+
+.success-panel {
+  padding: 20px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  border: 1px solid #bbf7d0;
+}
+
+.success-panel p {
+  color: #166534;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.form-error {
+  color: #dc2626;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .measurement-form {
+    grid-template-columns: 1fr;
+  }
+}
+.delete-button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.delete-button:hover {
+  background: #b91c1c;
+}

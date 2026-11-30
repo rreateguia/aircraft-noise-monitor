@@ -451,3 +451,24 @@ def add_measurement(
     session.refresh(new_measurement)
 
     return new_measurement
+@app.delete(
+    "/api/measurements/{measurement_id}",
+    tags=["Measurements"],
+    status_code=204
+)
+def delete_measurement(
+    measurement_id: int,
+    session: Session = Depends(get_session)
+):
+    measurement = session.get(Measurement, measurement_id)
+
+    if measurement is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Measurement not found"
+        )
+
+    session.delete(measurement)
+    session.commit()
+
+    return None
