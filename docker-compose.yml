@@ -26,6 +26,20 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+  
+  frontend-react:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: frontend-react/Dockerfile
+
+    ports:
+      - "8081:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
 
 volumes:
   aircraft_noise_data:

@@ -55,7 +55,7 @@ function App() {
     const fetchMeasurements = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8000/api/measurements'
+          '/api/measurements'
         )
 
         if (!response.ok) {
@@ -79,8 +79,8 @@ function App() {
     const fetchOptions = async () => {
       try {
         const [stationsResponse, aircraftResponse] = await Promise.all([
-          fetch('http://localhost:8000/api/stations'),
-          fetch('http://localhost:8000/api/aircraft')
+          fetch('/api/stations'),
+          fetch('/api/aircraft')
         ])
 
         if (!stationsResponse.ok || !aircraftResponse.ok) {
@@ -125,7 +125,7 @@ function App() {
     setFormSuccess(null)
 
     try {
-      const response = await fetch('http://localhost:8000/api/measurements', {
+      const response = await fetch('/api/measurements', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -174,7 +174,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/api/measurements/${measurementId}`,
+        `/api/measurements/${measurementId}`,
         {
           method: 'DELETE'
         }
